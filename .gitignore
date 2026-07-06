@@ -1,0 +1,22 @@
+# Contexto local do Claude Code (secrets, URLs de sandbox) — NUNCA versionar
+CLAUDE.local.md
+
+# Segredos e variáveis de ambiente
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Exports do n8n que possam conter credenciais (limpar antes de commitar manualmente)
+*.n8n-backup
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Dependências / build
+node_modules/
+dist/
+__pycache__/
+*.pyc

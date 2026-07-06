@@ -1,0 +1,19 @@
+# CLAUDE.local.md (EXEMPLO — copie para CLAUDE.local.md e preencha)
+
+> Este arquivo NÃO vai pro Git (está no .gitignore).
+> Coloque aqui só referências locais/sensíveis. NÃO cole senhas em texto puro —
+> aponte para onde a senha está (gerenciador de senha).
+
+## Ambiente local desta máquina
+- n8n: https://n8n.gaiaautomacoes.com.br  (login no gerenciador de senha)
+- Supabase project: <nome-do-projeto>  (keys no gerenciador de senha)
+- Diretório de trabalho: <caminho local, ex: ~/dev/gaia-automacoes>
+
+## Onde estão as credenciais (referência, não a senha)
+- OpenAI API key: <gerenciador de senha / variável de ambiente>
+- UazAPI token: <gerenciador de senha>
+- Nuvemshop (Heatz): access_token + store_id  → <gerenciador de senha>
+- edrone (Heatz): app_id  → <gerenciador de senha>
+
+## Notas pessoais desta máquina
+- (o que só faz sentido nesta máquina)

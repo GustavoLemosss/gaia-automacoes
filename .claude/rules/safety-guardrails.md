@@ -34,10 +34,14 @@ Toda proteção abaixo pensa nos dois.
 - **Kill switch:** variável de ambiente / toggle no n8n que pausa qualquer disparo em andamento se algo parecer errado no meio do lote.
 
 ## Camada 4 — Separação build vs. produção
-- Testar contra pedido/produto de teste (ou conta sandbox, se disponível) antes de rodar contra dado real do cliente.
+
+**Confirmado: Nuvemshop e edrone da Heatz NÃO têm sandbox.** Estratégia adotada: **"consulta apenas em produção"**.
+
+- **GET é sempre seguro de testar direto na conta real** — leitura não altera nada. Toda a Fase 1 (SAC) é validável assim, porque o agente só consulta (pedido, estoque, preço).
+- **Qualquer escrita (POST/PUT/PATCH) é bloqueada até homologação explícita.** No projeto, isso se resume ao reflexo de opt-out na edrone (Fase 2) e ao disparo em si — nenhuma dessas ações roda em teste automático solto; sempre com aprovação manual antes.
 - **Nunca colar token/credencial de produção em texto puro numa sessão do Claude Code.** Usar variável de ambiente/referência (ver `CLAUDE.local.md`).
-- Antes da primeira operação em lote: **exportar o estado atual** (ex.: lista de produtos/estoque) como backup, para comparação/rollback se algo sair errado.
-- Workflow de desenvolvimento e workflow de produção são **separados e nomeados como tal** (`[Cliente] Função - DEV` vs `- PROD`, ver `n8n-conventions.md`).
+- Antes da primeira operação de escrita em lote: **exportar o estado atual** (ex.: lista de produtos/estoque, base de clientes) como backup, para comparação/rollback se algo sair errado.
+- Workflow de desenvolvimento e workflow de produção são **separados e nomeados como tal** (`[Cliente] Função - DEV` vs `- PROD`, ver `n8n-conventions.md`), mesmo que ambos apontem pra mesma conta real (sem sandbox, o que muda é a permissão de escrita, não o ambiente).
 
 ## Camada 5 — Auditoria (para quando, não se, algo passar)
 - Toda escrita real (mesmo as poucas permitidas, ex.: opt-out) grava **antes/depois** no Supabase — permite reverter ou explicar ao cliente o que aconteceu.
@@ -60,3 +64,11 @@ Toda proteção abaixo pensa nos dois.
 - [ ] Dry-run testado antes de qualquer disparo real
 - [ ] Kill switch existe e foi testado
 - [ ] Backup do estado atual (estoque/produtos/base) feito antes da primeira operação em lote
+
+## Onde vivem as chaves de API (3 camadas)
+
+1. **Gerenciador de senha (Bitwarden)** — fonte da verdade. Único lugar atualizado ao trocar/revogar uma chave.
+2. **Credencial do n8n** (Settings > Credentials) — onde os workflows de produção consomem a chave. O workflow referencia a credencial por nome/ID; o valor NÃO vai junto quando o JSON é exportado pro repo. Por isso é seguro versionar workflow JSON no Git.
+3. **`.env` local** (gitignored, nunca committed) — só para testes/scripts do Claude Code fora do n8n (ex.: curl de teste numa API antes de montar o nó). Template em `.env.example`, sem valores reais.
+
+Regra: `CLAUDE.local.md` aponta ("onde está a senha"), nunca guarda o valor. Quem guarda valor real pra uso local é o `.env`. Nenhum dos dois vai pro Git.

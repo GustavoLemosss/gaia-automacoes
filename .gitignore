@@ -4,6 +4,7 @@ CLAUDE.local.md
 # Segredos e variáveis de ambiente
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 credentials.json
